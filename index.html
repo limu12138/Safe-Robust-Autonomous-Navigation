@@ -95,10 +95,7 @@
 
           <div class="content has-text-justified paper-copy">
             <p>
-              To this end, this paper proposes a personalized diffusion driving policy learning method for crewed planetary rovers, in which action generation is guided by performance preferences, with the overall framework shown in Fig.~\ref{fig_framework}. 
-              First, based on the diffusion model, a generic action prior is learned from demonstrations by drivers to represent the distribution of action sequences for planetary rovers. 
-              Next, driving performance preferences are recursively inferred from pairwise comparison evidence formed by actions taken before and after driver corrections.
-              Finally, the preference inference results are transformed into performance adjustment targets, which are used to guide reverse sampling from the generic diffusion prior to generate actions suited to individual driving needs.
+              The overall framework integrates robust control, formal safety constraints, and data-driven learning into a unified architecture for rover navigation in complex planetary environments.
             </p>
             <p>
               The main contributions of this paper are summarized as follows:
@@ -107,9 +104,9 @@
 
           <div class="content has-text-justified paper-copy contribution-copy">
             <ol>
-              <li>A driving preference-guided diffusion framework is proposed for the personalized driving of crewed planetary rovers, integrating a state-conditioned multimodal action prior, performance preference inference, and posterior-guided generation. It enables flexible and interpretable personalization without changing the generative network parameters.</li>
-              <li>A mechanism for recursive Bayesian preference inference and preference-guided action sampling is developed. It captures both performance trade-offs and estimation uncertainty from limited pairwise comparisons, and uses a designed guidance utility to steer reverse diffusion updates toward actions aligned with the driver's inferred preferences.</li>
-              <li>Simulations and closed-loop navigation experiments validate the proposed approach. It significantly reduces performance errors, accurately identifies target objectives from limited comparisons, and yields preference-consistent trajectories and driving behaviors, generally outperforming the baselines.</li>
+              <li>A learning-enabled robust control framework adaptable to disturbed environments is proposed. The online optimization problem of nominal MPC is transformed into an RL problem, and a novel CVAE-based nominal state inference network is designed to infer nominal initial state distributions with superior performance. By jointly optimizing the generative model and the RL policy, real-time policy solving is achieved while maintaining navigation performance.</li>
+              <li>A nonlinear TMPC (TNMPC) safety shielding mechanism is proposed by reformulating the sliding-mode control (SMC) law as an optimization problem and uniformly embedding CBF-based safety constraints into the resulting framework. Consequently, a joint optimization formulation integrating SMC and certificate functions is constructed, enabling the solution to satisfy both lyapunov-type reaching conditions and formal safety constraints, thereby improving robustness against disturbances while ensuring obstacle avoidance safety.</li>
+              <li>Experiments are conducted in both high-fidelity simulation environments and real-world vehicle platforms to verify the effectiveness of the proposed algorithm in improving the safety, efficiency, and robustness of rover navigation.</li>
             </ol>
           </div>
 
